@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+fixtures/
+reports/
+*.mp4
+*.MP4
+.env
