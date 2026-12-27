@@ -1,0 +1,4 @@
+# Dependency notices
+Application source is MIT (repository LICENSE). Sprint 1 does not bundle native binaries. MediaInfo CLI 25.04 (Debian 25.04-1; BSD-2-Clause), MediaInfoLib 25.04 (BSD-2-Clause plus third-party notices) and libzen notices are retained from the local Debian runtime. See the accompanying copyright files, including supplemental licenses. Python standard library runs on the operator's installation; FFmpeg is test-only, not shipped.
+Sources: https://github.com/MediaArea/MediaInfo ; https://github.com/MediaArea/MediaInfoLib ; https://github.com/MediaArea/ZenLib ; https://packages.debian.org/trixie/mediainfo .
+Sprint 2: verify and pin Jinja and MarkupSafe release artifacts, copy applicable BSD-3-Clause notices, retain distro package notices and record resolved container package inventory. Do not claim complete image license verification until image built and inventory reviewed.

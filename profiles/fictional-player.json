@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "fictional-player",
+  "version": "1.0.0",
+  "player_model": "Fictional Demo Player",
+  "firmware": "demo-1",
+  "use_case": "Synthetic indoor signage demo",
+  "approval": "fictional-demo",
+  "rules": {
+    "container": {
+      "allowed": [
+        "MPEG-4"
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    },
+    "video_codec": {
+      "allowed": [
+        "AVC"
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    },
+    "width": {
+      "allowed": [
+        1920
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    },
+    "height": {
+      "allowed": [
+        1080
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    },
+    "frame_rate": {
+      "allowed": [
+        30
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md",
+      "tolerance": 0.01
+    },
+    "frame_rate_mode": {
+      "allowed": [
+        "CFR"
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    },
+    "audio_codec": {
+      "allowed": [
+        "AAC"
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    },
+    "audio_channels": {
+      "allowed": [
+        2
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    },
+    "audio_sample_rate": {
+      "allowed": [
+        48000
+      ],
+      "source": "https://github.com/drakeg/signage-video-preflight/blob/main/docs/FIXTURE-PROFILE.md"
+    }
+  }
+}
