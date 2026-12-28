@@ -78,7 +78,7 @@ def main(argv=None):
         elif args.format == "html":
             html_content = generate_html(result, profile)
             (args.output / "findings.html").write_text(html_content, encoding="utf-8")
-        else:
+        else:  # json or csv
             fields = ["file", "profile_id", "profile_version", "profile_sha256", "rule", "status", "observed", "expected", "source", "reason", "playback_verification"]
             with (args.output / "findings.csv").open("w", encoding="utf-8-sig", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=fields)
