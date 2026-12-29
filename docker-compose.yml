@@ -20,5 +20,10 @@ services:
     command: >
       python -m preflight
       --profile profiles/fictional-player.json
-      --output ./results
-      fixtures.sh ./fixtures
+      --output results ./fixtures/*.mp4
+    volumes:
+      # Read-only input: fixture files (JSON + MP4)
+      - ./fixtures:/app/fixtures:ro
+      # Writable output: results only
+      - ./results:/app/results
+    network_mode: "none"  # Offline, no network access

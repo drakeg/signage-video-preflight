@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from core import check, load_json, validate_profile, mediainfo_version, scan, profile_digest
-from templates import HTML_TEMPLATE, BASE_CSS, render_template, safe_json
+from templates import HTML_TEMPLATE, BASE_CSS, render_template
 
 def safe_cell(value):
     value = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)

@@ -1,21 +1,23 @@
 """Branded printable HTML report templates for signage preflight."""
 from datetime import datetime
-from html import escape
-
-def safe_json(value):
-    """Convert value to JSON-safe string representation."""
-    if isinstance(value, (str, int, float, bool)):
-        return escape(str(value))
-    if isinstance(value, list):
-        items = [safe_json(item) for item in value]
-        return '[{}]'.format(','.join(items)) if items else '[]'
-    if isinstance(value, dict):
-        pairs = ['{}: {}'.format(escape(str(k)), safe_json(v)) for k, v in value.items()]
-        return '{{{}}}'.format(', '.join(pairs))
-    return escape(str(value))
 
 def render_template(template_str, context, css_rules=None):
+    """Render a Jinja2 template with safe_json context."""
     from jinja2 import Template, Environment
+    from markupsafe import Markup
+    
+    def safe_json(value):
+        """Convert value to JSON-safe string representation."""
+        if isinstance(value, (str, int, float, bool)):
+            return Markup(str(value))
+        if isinstance(value, list):
+            items = [safe_json(item) for item in value]
+            return '[{}]'.format(','.join(items)) if items else '[]'
+        if isinstance(value, dict):
+            pairs = ['{}: {}'.format(Markup(str(k)), safe_json(v)) for k, v in value.items()]
+            return '{{{}}}'.format(', '.join(pairs))
+        return Markup(str(value))
+    
     env = Environment()
     env.globals['safe_json'] = safe_json
     template = env.from_string(template_str)
@@ -297,22 +299,4 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </body>
 </html>
 """
-
-def safe_json(value):
-    """Convert value to JSON-safe string representation."""
-    if isinstance(value, (str, int, float, bool)):
-        return html.escape(str(value))
-    if isinstance(value, list):
-        items = [safe_json(item) for item in value]
-        return '[{}]'.format(','.join(items)) if items else '[]'
-    if isinstance(value, dict):
-        pairs = ['{}: {}'.format(html.escape(str(k)), safe_json(v)) for k, v in value.items()]
-        return '{{{}}}'.format(', '.join(pairs))
-    return html.escape(str(value))
-
-def render_template(template_str, context, css_rules=None):
-    env = Environment()
-    env.globals['safe_json'] = safe_json
-    template = env.from_string(template_str)
-    return template.render(**context) if context else ""
 
