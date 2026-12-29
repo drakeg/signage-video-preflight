@@ -1,29 +1,31 @@
-# Offline, one-shot, read-only container for preflight
-# No network, no host mount of source, non-root isolation
-# Intended for customer QA after official Docker image publish
-
-version: "3.9"
-
 services:
   preflight:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        MEDIAINFO_VERSION: "25.04"
-    user: "1000:1000"  # non-root (UID/GID)
+    build: .
+    user: "${PREFLIGHT_UID:-65532}:${PREFLIGHT_GID:-65532}"
+    network_mode: none
     read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
     tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges
-    command: >
-      python -m preflight
-      --profile profiles/fictional-player.json
-      --output results ./fixtures/*.mp4
+      - /tmp:size=64m,nosuid,nodev,noexec
+    pids_limit: 64
+    mem_limit: 512m
     volumes:
-      # Read-only input: fixture files (JSON + MP4)
-      - ./fixtures:/app/fixtures:ro
-      # Writable output: results only
-      - ./results:/app/results
-    network_mode: "none"  # Offline, no network access
+      - type: bind
+        source: ${PREFLIGHT_MEDIA:-./fixtures}
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PREFLIGHT_PROFILE:-./profiles/fictional-player.json}
+        target: /profile.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${PREFLIGHT_OUTPUT:-./reports}
+        target: /output
+        bind:
+          create_host_path: false
+    command: ["--profile", "/profile.json", "--input-dir", "/media", "--output", "/output/${PREFLIGHT_RUN:-demo}", "--customer", "${PREFLIGHT_CUSTOMER:-Demo Integrator}"]

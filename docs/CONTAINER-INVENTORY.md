@@ -1,71 +1,11 @@
-# Container Inventory — Signage Video Preflight
-
-This document lists all build inputs for offline reproducibility. No external downloads occur during runtime.
-
-## Package manifests
-
-- `pyproject.toml` — setuptools metadata + dev dependencies (pytest, black, ruff, mypy)
-- `Dockerfile` — base image and build commands
-- `docker-compose.yml` — orchestration script for local QA
-
-## Base images (explicitly pinned)
-
-| Component | Full reference | Architecture | Offline source requirement |
-|-----------|-----------------|--------------|----------------------------|
-| Python runtime | `python:3.10-slim` | arm64 / amd64 | Docker Hub (no mirror fallback documented) |
-| MediaInfo | `mediainfo=25.04` (via apt) | arm64 / amd64 | apt cache must be populated pre-build |
-
-## Installed tools (from base images or explicit packages)
-
-- Python 3.10
-- MediaInfo 25.04 (strict version pin)
-- FFmpeg
-- pip / setuptools
-
-## Full container inventory (docker history excerpt pattern)
-
+# Container inventory
+The image is built from Debian 13 slim. The MediaInfo CLI package is pinned to 25.04-1. Jinja 3.1.6 and MarkupSafe 2.1.5 are pinned by upstream version in requirements.txt and Docker build (Debian packaging rebuild revisions may vary); the build asserts both runtime Python package versions. Base/OS security updates remain allowed; record the image ID and complete resolved package/version list for each tested image using:
+```sh
+docker compose images
+docker compose run --rm --entrypoint dpkg-query preflight -W
+docker compose run --rm --entrypoint python3 preflight -c 'from importlib.metadata import version; print(version("Jinja2"),version("MarkupSafe"))'
 ```
-# Base layers from python:3.10-slim
-python3.10-slim
+No FFmpeg in runtime: fixture generation is host/CI only. Source license MIT; see notices/ for dependency copyright notices, plus installed Debian package copyright files in /usr/share/doc. Full resolved image review and vulnerability screening remain a gate before customer use. No published container.
 
-# Build-time tools (cleared after wheel creation)
-apt-get install mediainfo=25.04 ffmpeg
-
-# Dependencies installed via pip wheel
-pip install /deps-wheel/*.whl
-
-# Application code
-COPY ./preflight /app/preflight
-
-# Runtime user isolation
-USER appuser
-```
-
-## Clean-install one-shot command (offline)
-
-```bash
-docker-compose up --build
-```
-
-This runs:
-1. Builds image with pinned versions
-2. Creates non-root user
-3. Mounts read-only `/app`
-4. Runs preflight on synthetic fixtures only
-
-## License notices retained
-
-- Python 3.10 PSF license (from base image)
-- MediaInfo BSD-style (included in apt package)
-- FFmpeg GPL/LGPL (included in apt package)
-- Application code: MIT (see root LICENSE)
-
-## Intended usage pattern
-
-- **Pre-build**: Populate apt cache with exact versions, or use pre-built image
-- **Runtime**: Offline container executes synthetic fixtures; no network required
-- **Customer deployment**: Official published image (separate process from local QA)
-
-## Notes for Lucas (Infrastructure)
-
-This inventory is for customer briefing and audit. It does not constitute production approval. The $175 hypothesis includes one official Docker image publish, 25 MP4 preflight runs, and one retest.
+## Observed local build (2026-12-28 EST)
+MacBook Pro ARM64, Docker 29.10.2, Compose v5.8.1, Python 3.13.5, verified Jinja 3.1.6 and MarkupSafe 2.1.5. Clean one-shot build/run 19.927 s; warm retest 1.299 s. [Actual resolved Debian packages](CONTAINER-PACKAGES-arm64.txt). No vulnerability scan claimed.

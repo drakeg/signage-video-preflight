@@ -9,12 +9,25 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:13
     steps:
-      - name: Install pinned metadata parser and test tools
+      - name: Install pinned runtime and synthetic fixture tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates python3 mediainfo=25.04-1 ffmpeg
+          apt-get install -y --no-install-recommends git ca-certificates python3 mediainfo=25.04-1 ffmpeg 'python3-jinja2=3.1.6*' 'python3-markupsafe=2.1.5*'
       - uses: actions/checkout@v4
       - run: python3 --version && mediainfo --Version && ffmpeg -version
+      - run: python3 -c 'from importlib.metadata import version; assert version("Jinja2")=="3.1.6"; assert version("MarkupSafe")=="2.1.5"'
       - run: sh scripts/fixtures.sh
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/check_badges.py
+  compose-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: sh scripts/fixtures.sh && mkdir -p reports && sha256sum fixtures/*.mp4 > /tmp/fixture.sha256
+      - run: |
+          export PREFLIGHT_UID=$(id -u) PREFLIGHT_GID=$(id -g)
+          docker compose config
+          docker compose run --build --rm preflight
+          sha256sum -c /tmp/fixture.sha256
+          python3 scripts/check_demo.py reports/demo
