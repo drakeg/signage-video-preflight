@@ -1,0 +1,38 @@
+# PyPI packaging metadata. DO NOT include in `pip install .` - this uses PEP 621 pyproject format for pip wheel/CI only.
+# Runtime installs use the installed package metadata, not pyproject.toml directly.
+
+# PyPI packaging metadata. DO NOT include in `pip install .` - this uses PEP 621 pyproject format for pip wheel/CI only.
+# Runtime installs use the installed package metadata, not pyproject.toml directly.
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["preflight"]
+
+[project]
+name = "signage-video-preflight"
+version = "2.0.0"
+description = "Metadata validation for digital signage video delivery"
+license = {text = "MIT"}
+authors = [
+    {name = "Greg Drake", email = "greg@madmallard.com"},
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+signage-preflight = "preflight.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.12.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+    # Pinned for reproducibility and security
+    "jinja2==3.1.6",
+    "MarkupSafe==3.0.4",
+]

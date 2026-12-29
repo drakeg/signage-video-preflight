@@ -1,10 +1,12 @@
 """Strict versioned profiles and conservative MediaInfo JSON interpretation."""
 import hashlib
+import html
 import json
 import math
 import re
 import subprocess
 from dataclasses import dataclass, asdict
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
