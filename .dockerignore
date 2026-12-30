@@ -1,0 +1,8 @@
+**
+!preflight/
+!preflight/**
+!notices/
+!notices/**
+!LICENSE
+**/__pycache__/
+**/*.pyc

@@ -1,2 +1,4 @@
 # Security
 Process media only on a trusted local machine. Do not supply confidential media to CI; only synthetic fixtures. The parser reads file paths without shell expansion and has a timeout; it is a native parser of potentially untrusted input, not a security boundary. Prefer the isolated offline Compose job once reviewed. Do not expose output reports publicly. CSV prefixes dangerous spreadsheet cells with an apostrophe. No network uploads or media modifications. Use a new output directory; files may reveal confidential filenames and metadata. Report vulnerabilities privately to the maintainer.
+
+Sprint 2: the Compose job uses network_mode none, read-only root and input mounts, non-root identity, dropped capabilities, bounded memory/PIDs, and a separate report volume. HTML autoescapes all metadata, has a restrictive CSP and no remote assets; source links require deliberate navigation. No parser isolation guarantee outside Compose.
